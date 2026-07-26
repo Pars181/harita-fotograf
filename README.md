@@ -4,7 +4,7 @@
 
 ## Özellikler
 
-- E-posta ve şifre ile giriş
+- Yalnızca ortak şifre ile giriş
 - Haritaya tıklayarak konum seçme
 - Bir anıya birden fazla fotoğraf yükleme
 - Başlık, tarih ve açıklama ekleme
@@ -18,10 +18,11 @@
 1. https://supabase.com üzerinden yeni proje aç.
 2. Sol menüden **SQL Editor** bölümüne gir.
 3. Bu projedeki `supabase.sql` dosyasının tamamını çalıştır.
-4. **Authentication > Users** bölümünden sizin iki hesabınızı manuel oluştur.
+4. **Authentication > Users** bölümünden bir ortak hesap oluştur.
    - `Add user > Create new user`
-   - E-posta ve en az 6 karakter şifre belirle.
-5. İstersen **Authentication > Providers > Email** bölümünden yeni kullanıcı kaydını kapalı tut.
+   - Herhangi bir e-posta ve en az 6 karakter ortak şifre belirle.
+   - Sitede e-posta alanı görünmez; bu e-posta sadece arka planda giriş yapmak için kullanılır.
+5. **Authentication > Providers > Email** bölümünden yeni kullanıcı kaydını kapalı tut.
 
 ## 2. Projeye Supabase bilgilerini ekle
 
@@ -32,9 +33,12 @@
 ```js
 window.APP_CONFIG = {
   SUPABASE_URL: "https://senin-projen.supabase.co",
-  SUPABASE_ANON_KEY: "senin-anon-key-degerin"
+  SUPABASE_ANON_KEY: "senin-anon-key-degerin",
+  LOGIN_EMAIL: "supabase-ortak-hesap@mail.com"
 };
 ```
+
+`LOGIN_EMAIL`, Supabase Authentication bölümünde oluşturduğun ortak hesabın e-postasıdır. Sitede gösterilmez.
 
 `anon key` tarayıcı tarafında kullanılmak üzere tasarlanmıştır. Asıl erişim kontrolü `supabase.sql` içindeki RLS kurallarıyla yapılır. `service_role` anahtarını kesinlikle buraya yazma.
 

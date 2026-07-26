@@ -5,7 +5,6 @@ const elements = {
   authForm: document.getElementById("auth-form"),
   authMessage: document.getElementById("auth-message"),
   loginButton: document.getElementById("login-button"),
-  email: document.getElementById("email"),
   password: document.getElementById("password"),
   app: document.getElementById("app"),
   memoryCount: document.getElementById("memory-count"),
@@ -51,8 +50,10 @@ function configIsValid() {
   return APP_CONFIG
     && APP_CONFIG.SUPABASE_URL
     && APP_CONFIG.SUPABASE_ANON_KEY
+    && APP_CONFIG.LOGIN_EMAIL
     && !APP_CONFIG.SUPABASE_URL.includes("PROJE_ID")
-    && !APP_CONFIG.SUPABASE_ANON_KEY.includes("SUPABASE_ANON_KEY");
+    && !APP_CONFIG.SUPABASE_ANON_KEY.includes("SUPABASE_ANON_KEY")
+    && !APP_CONFIG.LOGIN_EMAIL.includes("ORTAK_GIRIS_EMAILI");
 }
 
 function setMessage(element, message = "", type = "") {
@@ -389,14 +390,14 @@ async function login(event) {
 
   try {
     const { data, error } = await state.client.auth.signInWithPassword({
-      email: elements.email.value.trim(),
+      email: APP_CONFIG.LOGIN_EMAIL,
       password: elements.password.value
     });
     if (error) throw error;
     state.session = data.session;
   } catch (error) {
     console.error(error);
-    setMessage(elements.authMessage, "E-posta veya şifre hatalı.", "error");
+    setMessage(elements.authMessage, "Şifre hatalı.", "error");
   } finally {
     setLoading(elements.loginButton, false, "Giriş yapılıyor...", "Giriş yap");
   }
@@ -472,7 +473,7 @@ async function start() {
   if (!configIsValid()) {
     setMessage(
       elements.authMessage,
-      "Önce config.js dosyasına Supabase URL ve anon key bilgilerini eklemelisin.",
+      "Önce config.js dosyasına Supabase bilgilerini ve ortak giriş e-postasını eklemelisin.",
       "error"
     );
     elements.loginButton.disabled = true;

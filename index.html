@@ -22,18 +22,14 @@
 
       <form id="auth-form" class="auth-form">
         <label>
-          E-posta
-          <input id="email" type="email" autocomplete="email" placeholder="ornek@mail.com" required />
-        </label>
-        <label>
           Şifre
-          <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required />
+          <input id="password" type="password" autocomplete="current-password" placeholder="Şifrenizi girin" minlength="6" required autofocus />
         </label>
         <button id="login-button" class="primary-button" type="submit">Giriş yap</button>
       </form>
 
       <p id="auth-message" class="form-message" aria-live="polite"></p>
-      <p class="tiny-note">Hesapları Supabase panelinden yalnızca ikiniz için oluşturacaksın.</p>
+      <p class="tiny-note">Bu alan sadece sizin ortak şifreniz içindir.</p>
     </div>
   </section>
 
